@@ -294,6 +294,23 @@ const char *latestFeatures[] = {
 #   endif
 #endif
 
+#ifdef ZERO_EXIT_CODE_ON_WRONG
+#   undef OK_EXIT_CODE
+#   define OK_EXIT_CODE 0
+#   undef WA_EXIT_CODE
+#   define WA_EXIT_CODE 0
+#   undef PE_EXIT_CODE
+#   define PE_EXIT_CODE 0
+#   undef DIRT_EXIT_CODE
+#   define DIRT_EXIT_CODE 0
+#   undef POINTS_EXIT_CODE
+#   define POINTS_EXIT_CODE 0
+#   undef UNEXPECTED_EOF_EXIT_CODE
+#   define UNEXPECTED_EOF_EXIT_CODE 0
+#   undef PC_BASE_EXIT_CODE
+#   define PC_BASE_EXIT_CODE 0
+#endif
+
 #ifdef __GNUC__
 #    define __TESTLIB_STATIC_ASSERT(condition) typedef void* __testlib_static_assert_type[(condition) ? 1 : -1] __attribute__((unused))
 #else
@@ -2923,8 +2940,13 @@ int resultExitCode(TResult r) {
 #else
         return PE_EXIT_CODE;
 #endif
-    if (r >= _partially)
+    if (r >= _partially) {
+#ifdef ZERO_EXIT_CODE_ON_WRONG
+        return 0;
+#else
         return PC_BASE_EXIT_CODE + (r - _partially);
+#endif
+    }
     return FAIL_EXIT_CODE;
 }
 
