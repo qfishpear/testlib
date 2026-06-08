@@ -1,3 +1,4 @@
+// testlib reference implementation. Lyrio bundled ``type: default`` uses default-fast.cpp instead.
 #include "testlib.h"
 #include <string>
 
