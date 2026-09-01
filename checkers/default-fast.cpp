@@ -230,7 +230,7 @@ public:
     size_t maxMessageLength;
 
     InStream() : reader(NULL), lastLine(-1), opened(false), mode(_input), strict(false),
-                 maxFileSize(128 * 1024 * 1024), maxMessageLength(32000) {}
+                 maxFileSize(256 * 1024 * 1024), maxMessageLength(32000) {}
 
     ~InStream() {
         if (opened)

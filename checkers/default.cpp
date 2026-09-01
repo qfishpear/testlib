@@ -14,6 +14,9 @@ string rtrim(const string& s) {
 
 int main(int argc, char *argv[]) {
     setName("compare files line by line, ignoring trailing whitespace");
+    inf.maxFileSize = 256 * 1024 * 1024;
+    ouf.maxFileSize = 256 * 1024 * 1024;
+    ans.maxFileSize = 256 * 1024 * 1024;
     registerTestlibCmd(argc, argv);
 
     string strAnswer;
